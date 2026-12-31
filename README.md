@@ -1,18 +1,18 @@
 # Circular Gallery Preview
 
-A circular gallery preview built with HTML, CSS, and JavaScript, inspired by a CSS Effect Style reel.
+A circular gallery preview built with HTML, CSS, JavaScript, and WebGL, recreating the transition from a CSS Effect Style reel.
 
 ## What it does
 
-- A large circular viewer in the center showing one landscape image at a time
-- Small circular thumbnails under the viewer; click any thumbnail to jump to that image
-- Left and right arrows to move between the three images, wrapping around at the ends
-- A smooth fade and scale transition when the image changes
-- Two code panels under the gallery showing real excerpts from this project's CSS and JavaScript
+- A large fixed circular viewer in the center of a dark teal glass panel, with a thin light rim and a subtle fisheye bulge
+- Eleven small circular thumbnails standing upright on a 270-degree arc around the viewer, with a gap at the bottom
+- Round outline arrow buttons under the viewer with three pagination dots between them; the active dot is brighter and larger
+- No autoplay: each image stays perfectly still until an arrow is pressed
+- The pressed arrow flashes with a white glow
 
-## How it works
+## The transition
 
-The viewer is a fixed-size div with `border-radius: 50%` and `overflow: hidden`, so the image inside is clipped into a circle. The thumbnails use the same trick at a smaller size, and the active thumbnail gets a highlighted border. JavaScript keeps an array of images and a current index; the arrows and thumbnails call the same `showImage` function, which fades the current image out, swaps the source, and fades back in.
+The circle itself never moves. Inside it, a WebGL fragment shader spirals the current image into a vortex toward the center with swirl and motion blur, crossfades to the next image inside the distortion, then unwinds and settles flat again over about 1.2 seconds with ease-in-out timing. At the same time, slightly delayed, the thumbnails advance one step around the arc: clockwise for the left arrow, counterclockwise for the right, with a new thumbnail fading in at one end of the arc and the last one fading out at the other.
 
 ## Run it
 
