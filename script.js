@@ -1,8 +1,8 @@
 const images = [
   {
-    src: "https://images.unsplash.com/photo-1530789253388-582c881c154b?w=900&q=80",
-    alt: "Hot air balloons over the mountains",
-    caption: "Hot air balloons over the mountains"
+    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80",
+    alt: "Mountain lake under the peaks",
+    caption: "Mountain lake under the peaks"
   },
   {
     src: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=900&q=80",
@@ -17,7 +17,7 @@ const images = [
 ];
 
 const thumbImages = [
-  "https://images.unsplash.com/photo-1530789253388-582c881c154b?w=240&q=80",
+  "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=240&q=80",
   "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=240&q=80",
   "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=240&q=80",
   "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=240&q=80",
