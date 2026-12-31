@@ -1,21 +1,21 @@
 const images = [
   {
-    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80",
-    thumb: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&q=80",
-    alt: "Mountain landscape",
-    caption: "Mountains over the lake"
+    src: "https://images.unsplash.com/photo-1530789253388-582c881c154b?w=900&q=80",
+    thumb: "https://images.unsplash.com/photo-1530789253388-582c881c154b?w=200&q=80",
+    alt: "Hot air balloons over the mountains",
+    caption: "Hot air balloons over the mountains"
   },
   {
-    src: "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=900&q=80",
-    thumb: "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=200&q=80",
-    alt: "City at night",
-    caption: "City lights at night"
+    src: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=900&q=80",
+    thumb: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=200&q=80",
+    alt: "Neon city at night",
+    caption: "Neon city lights at night"
   },
   {
-    src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=80",
-    thumb: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&q=80",
-    alt: "Forest landscape",
-    caption: "Into the green forest"
+    src: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=900&q=80",
+    thumb: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=200&q=80",
+    alt: "Waterfall in a green forest",
+    caption: "Waterfall hidden in the forest"
   }
 ];
 
