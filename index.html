@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery Preview</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<h1 class="title">Gallery Preview</h1>
+<section class="gallery">
+<button class="arrow" id="prevBtn" type="button" aria-label="Previous image">&#8592;</button>
+<div class="viewer-wrap">
+<div class="viewer">
+<img id="mainImage" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="Mountain landscape">
+</div>
+<div class="thumbs" id="thumbs"></div>
+</div>
+<button class="arrow" id="nextBtn" type="button" aria-label="Next image">&#8594;</button>
+</section>
+<p class="caption" id="caption"></p>
+<section class="code-panels">
+<div class="panel">
+<h2>CSS Code</h2>
+<pre><code>.viewer {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #00d7ff;
+  box-shadow: 0 0 40px rgba(0, 215, 255, 0.45);
+}
+
+.viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.thumb.active {
+  border-color: #ff30ff;
+  transform: scale(1.12);
+}</code></pre>
+</div>
+<div class="panel">
+<h2>JavaScript Code</h2>
+<pre><code>function showImage(index) {
+  current = (index + images.length) % images.length;
+  mainImage.classList.add("fade");
+  setTimeout(function () {
+    mainImage.src = images[current].src;
+    mainImage.alt = images[current].alt;
+    caption.textContent = images[current].caption;
+    mainImage.classList.remove("fade");
+  }, 220);
+  thumbs.forEach(function (thumb, i) {
+    thumb.classList.toggle("active", i === current);
+  });
+}
+
+prevBtn.addEventListener("click", function () {
+  showImage(current - 1);
+});
+
+nextBtn.addEventListener("click", function () {
+  showImage(current + 1);
+});</code></pre>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
