@@ -310,3 +310,70 @@ updateDots();
 Promise.all(images.map(function (_, i) { return loadTexture(i); })).then(function () {
   draw(0, 0, 0, 1);
 });
+
+const codeButtons = document.querySelectorAll(".code-btn");
+const codePanel = document.getElementById("codePanel");
+const codeName = document.getElementById("codeName");
+const codeView = document.getElementById("codeView");
+const copyBtn = document.getElementById("copyBtn");
+let openFile = null;
+
+codeButtons.forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const file = btn.dataset.file;
+    if (openFile === file) {
+      openFile = null;
+      codePanel.hidden = true;
+      btn.classList.remove("active");
+      return;
+    }
+    openFile = file;
+    codeButtons.forEach(function (b) {
+      b.classList.toggle("active", b === btn);
+    });
+    codePanel.hidden = false;
+    codeName.textContent = file;
+    codeView.textContent = "Loading...";
+    copyBtn.textContent = "Copy";
+    fetch(file + "?v=" + Date.now())
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error("not ok");
+        }
+        return res.text();
+      })
+      .then(function (text) {
+        if (openFile === file) {
+          codeView.textContent = text;
+        }
+      })
+      .catch(function () {
+        if (openFile === file) {
+          codeView.textContent = "Could not load " + file + ". Open the project through a server or GitHub Pages and try again.";
+        }
+      });
+  });
+});
+
+copyBtn.addEventListener("click", function () {
+  const text = codeView.textContent;
+  function done() {
+    copyBtn.textContent = "Copied!";
+    setTimeout(function () {
+      copyBtn.textContent = "Copy";
+    }, 1500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {
+      copyBtn.textContent = "Copy failed";
+    });
+  } else {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    done();
+  }
+});

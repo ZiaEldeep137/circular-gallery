@@ -174,3 +174,98 @@ body {
     height: 42px;
   }
 }
+
+.code-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.code-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid rgba(148, 233, 255, 0.45);
+  background: rgba(6, 40, 50, 0.55);
+  color: #c9e8ef;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.code-btn:hover {
+  background: rgba(20, 90, 104, 0.75);
+  color: #ffffff;
+}
+
+.code-btn.active {
+  background: #9be9ff;
+  border-color: #9be9ff;
+  color: #07303c;
+  box-shadow: 0 0 18px rgba(155, 233, 255, 0.55);
+}
+
+.code-panel {
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 233, 255, 0.3);
+  background: rgba(2, 20, 27, 0.85);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.code-panel[hidden] {
+  display: none;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(13, 74, 84, 0.55);
+  border-bottom: 1px solid rgba(148, 233, 255, 0.2);
+}
+
+.code-name {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  color: #9be9ff;
+}
+
+.copy-btn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 233, 255, 0.5);
+  background: transparent;
+  color: #c9e8ef;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(155, 233, 255, 0.2);
+  color: #ffffff;
+}
+
+.code-view {
+  max-height: 420px;
+  overflow: auto;
+  padding: 16px;
+  text-align: left;
+}
+
+.code-view code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d7f3fa;
+  white-space: pre;
+}
